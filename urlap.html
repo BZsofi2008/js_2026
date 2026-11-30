@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="bekeres1">Hány számot generáljon?</label><br>
+        <input type="number" id="bekeres1"><br>
+           <label for="bekeres2">A bekert szám alsó határa:</label><br>
+        <input type="number" id="bekeres2"><br>
+           <label for="bekeres3">A bekert szam felső határa:</label><br>
+        <input type="number" id="bekeres3"><br>
+
+        <button type="button" onclick="bekeres()" translate="yes">Send</button>
+
+        <div id="szamok"></div>
+
+ <h3>Eltarolás</h3>
+        <table style="border: 1px solid papayawhip;"> 
+            <tr>
+                <td>
+                    <table id="novekvo" style="border: 1px solid pink;"">
+                    <th>Növekvő</th>
+                </td>
+
+        </table>
+
+     
+            <td>
+                <table id="csokkeno" style="border: 1px solid plum;">
+                <th>Csökkenő</th>
+            </td>
+
+   
+      </table>
+
+        <td>
+            <table id="paros" style="border: 1px solid paleturquoise;">
+            <th>Páros</th>
+        </td>
+
+
+
+    </table>
+
+        <td>
+            <table id="paratlan" style="border: 1px solid palevioletred;">
+            <th>Paratlan</th>
+        </td>
+            </tr>
+</table>
+
+
+
+    <script>
+        const tomb = []
+        function bekeres(){
+         for(let i = 0;i <sz1;i++)
+            tomb.push(random(sz2,sz3))
+        let sz1 = parseInt(document.getElementById("bekeres1").value);
+        let sz2 = parseInt(document.getElementById("bekeres2").value);
+        let sz3 = parseInt(document.getElementById("bekeres3").value);
+        console.log(sz1,sz2,sz3)
+
+        }
+        
+        function random(sz2,sz3)
+
+        {
+
+            return Math.floor(Math.random() * (sz3 - sz2 +1 )+sz2)
+        }
+</script>
+
+</body>
+</html>
+<!--   urlap harom szam bekerese. elso - hany szamot geeraljon
+    a masodik a generalas also hatara es a felso a legnagyobb hatara 
+    eltaroljuk a to,bot
+    megjelenitjuk noveko csokkeno aztan paros paratlan sorrendben -->
