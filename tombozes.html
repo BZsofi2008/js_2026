@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <div>Mennyi páros szám van: <span id="parosSzam"></span></div>          <br>
+
+    <div>Mennyi páratlan szám van: <span id="paratlanSzam"></span></div>    <br>
+
+    <div>A legnagyobb szám és helye: <span id="legnagyobbSzam"></span></div>
+</head>
+<body>
+    <script>
+        const szamok = [1, 2, 5, 6, 4, 2, 15, 1222, 1956, 111, -2, -3, 85, 2, 6, 4, 15, 15, 15, 15, 0, 1221];
+
+        const paros = [];
+        const paratlan = [];
+
+        for(let i=0;i<szamok.length;i++)
+        {
+            if(szamok[i] % 2 === 0)
+            {
+                paros.push(szamok[i]);
+            }
+            else
+            {
+                paratlan.push(szamok[i]);
+            }
+        }
+            document.getElementById("parosSzam").innerHTML = " " + paros.length;
+            document.getElementById("paratlanSzam").innerHTML = " " + paratlan.length;
+            console.log(paros)
+            console.log(paratlan)
+
+        let legnagyobb = -1;
+        for(let i=0;i<szamok.length;i++)
+        {
+            if(szamok[i]>legnagyobb)
+            {
+                legnagyobb = szamok[i];
+            }
+        }
+
+        let keresettIndex = -1;
+        for(let i=0;i<szamok.length;i++)
+        {
+            if(szamok[i] === legnagyobb)
+            {
+                keresettIndex = i;
+            }
+        }
+        document.getElementById("legnagyobbSzam").innerHTML = " " + legnagyobb + " és a  " + keresettIndex + ". helyen áll.";
+    </script>
+</body>
+</html>
+
+<!-- 
+    tomb letrehozas, aminek a neve szamok 
+    szetvalogatni a paros es paratlan elemekre
+    megjeleniteni melyikbol mennyi van
+-->
