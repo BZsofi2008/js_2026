@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    <div>Mennyi páros szám van: <span id="parosSzam"></span></div>          <br>
+    <div>Mennyi páros szám van: <span id="parosSzam"></span></div>              <br>
 
-    <div>Mennyi páratlan szám van: <span id="paratlanSzam"></span></div>    <br>
+    <div>Mennyi páratlan szám van: <span id="paratlanSzam"></span></div>        <br>
 
-    <div>A legnagyobb szám és helye: <span id="legnagyobbSzam"></span></div>
+    <div>A legnagyobb szám és helye: <span id="legnagyobbSzam"></span></div>    <br>
+
+    <div>A számok duplázottan: <span id="duplazottSzamok"></span></div>
 </head>
 <body>
     <script>
@@ -18,7 +20,17 @@
         const paros = [];
         const paratlan = [];
 
-        for(let i=0;i<szamok.length;i++)
+        const duplazott = [];
+
+        /* const rendezett = [szamok.sort]; 
+
+        function rendezes(a, b)
+        {
+            return a - b;
+        }
+        console.log(szamok) */
+
+        for(let i=0;i<szamok.length;i++) //paros-paratlan
         {
             if(szamok[i] % 2 === 0)
             {
@@ -34,7 +46,7 @@
             console.log(paros)
             console.log(paratlan)
 
-        let legnagyobb = -1;
+        let legnagyobb = -1;    //legnagyobb
         for(let i=0;i<szamok.length;i++)
         {
             if(szamok[i]>legnagyobb)
@@ -43,7 +55,7 @@
             }
         }
 
-        let keresettIndex = -1;
+        let keresettIndex = -1;     //index kereses (valahanyadik hely)
         for(let i=0;i<szamok.length;i++)
         {
             if(szamok[i] === legnagyobb)
@@ -51,13 +63,26 @@
                 keresettIndex = i;
             }
         }
-
-        if(szamok[i]>szamok[keresettIndex])
-        {
-            
-        }
-
         document.getElementById("legnagyobbSzam").innerHTML = " " + legnagyobb + " és a  " + keresettIndex + ". helyen áll.";
+
+        for(let i=0;i<szamok.length;i++)    //duplazas
+        {
+            szamok[i] *= 2;
+            duplazott.push(szamok[i]);
+        }
+        console.log(szamok)
+        document.getElementById("duplazottSzamok").innerHTML = duplazott;
+
+        let rendezett = szamok.sort((a,b) => a-b);
+        console.log(rendezett)
+
+        for(let i=0;i<szamok.length;i++)    //median kereses
+        {
+            if(szamok.length % 2 === 1)
+            {
+                console.log(Math.ceil(szamok.length/2));
+            }
+        }
     </script>
 </body>
 </html>
@@ -66,4 +91,15 @@
     tomb letrehozas, aminek a neve szamok 
     szetvalogatni a paros es paratlan elemekre
     megjeleniteni melyikbol mennyi van
+-->
+
+<!--
+    minden szamot a tombben megduplazni
+
+    ket megoldas: - szamok[i] = szamok[i] * 2
+                  - szamok[i] *= 2
+-->
+
+<!--
+    a szamok medianja
 -->
