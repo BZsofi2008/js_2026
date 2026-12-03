@@ -11,7 +11,11 @@
 
     <div>A legnagyobb szám és helye: <span id="legnagyobbSzam"></span></div>    <br>
 
-    <div>A számok duplázottan: <span id="duplazottSzamok"></span></div>
+    <div>A számok duplázottan: <span id="duplazottSzamok"></span></div>         <br>
+
+    <div>A medián szám: <span id="median"></span></div>                         <br>
+
+    <div>Az átlag: <span id="atlagSzam"></span></div>
 </head>
 <body>
     <script>
@@ -21,6 +25,8 @@
         const paratlan = [];
 
         const duplazott = [];
+
+        const median = [];
 
         /* const rendezett = [szamok.sort]; 
 
@@ -73,16 +79,23 @@
         console.log(szamok)
         document.getElementById("duplazottSzamok").innerHTML = duplazott;
 
-        let rendezett = szamok.sort((a,b) => a-b);
-        console.log(rendezett)
+        szamok.sort((a,b) => a-b);
+        console.log(szamok);
 
-        for(let i=0;i<szamok.length;i++)    //median kereses
+        //median kereses
+        if(szamok.length % 2 === 1)
         {
-            if(szamok.length % 2 === 1)
-            {
-                console.log(Math.ceil(szamok.length/2));
-            }
+            console.log(szamok[Math.floor(szamok.length/2)]);
+            // median.push(szamok[Math.floor(szamok.length/2)]);
         }
+        else
+        {
+            let atlag = (szamok[szamok.length / 2] + szamok[szamok.length / 2 - 1]) / 2;
+            console.log(atlag);
+        }
+        
+        // document.getElementById("atlagSzam").innerHTML = atlag;
+        document.getElementById("median").innerHTML = median;
     </script>
 </body>
 </html>
@@ -102,4 +115,8 @@
 
 <!--
     a szamok medianja
+-->
+
+<!-- 
+    a konzolba ki iratott szamokat megjeleniteni
 -->
