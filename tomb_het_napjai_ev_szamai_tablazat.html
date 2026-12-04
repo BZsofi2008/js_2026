@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <style>
+        table, tr, td{
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
 </head>
 <body>
     <table id="tabla">
@@ -24,8 +31,34 @@
 
             let hetNapja = hetNapjai[evNapjai[i] % 7];
             console.log(hetNapja)
+
+            let sor = [evNapjai[i], hetSzama, hetNapja];
+            // console.log(sor)
+            adatok.push(sor);
         }
-        
+        console.log(adatok);
+
+        function kiIr(adatok)
+        {
+            let vissza = "<table>" + "</table>";
+            for(let i=0;i<adatok.length;i++)
+            {
+                vissza += "<tr>";
+                for(let k=0;k<adatok[i].length;k++)
+                {
+                    vissza += "<td>";
+                    vissza += adatok[i][k];
+                    vissza += "</td>";
+                }
+                vissza += "</tr>";
+            }
+            /* for(let i=0;i<adatok.length;i++)         // ---> előző jónak tűnő gondolatötlet - nem ez kell!
+            {
+
+                let tablazatSor = "<tr> <td> <td> <td>" + adatok[i] + "</td> </td> </td> </tr>"  
+                document.getElementById("tabla").innerHTML += tablazatSor;
+            } */
+        }
 
     </script>
 </body>
@@ -35,4 +68,6 @@
     tomb amiben az ev napjai lesznek 0-akarmeddig
     masik tomb -> het napjai
     tablazatban megjeleniteni az adatokat rendezve nap szerint. Az a nap a het milyen napja es hanyadik heten volt
+
+    fuggveny, ami megkapja a tombot - egy ket dimenzios tombot - es megjeleniti tablazatban
 -->
