@@ -40,7 +40,7 @@
 
         function kiIr(adatok)
         {
-            let vissza = "<table>" + "</table>";
+            let vissza = "<table>";
             for(let i=0;i<adatok.length;i++)
             {
                 vissza += "<tr>";
@@ -61,7 +61,7 @@
                 document.getElementById("tabla").innerHTML += tablazatSor;
             } */
         }
-
+        document.getElementById("tabla").innerHTML = kiIr(adatok);
     </script>
 </body>
 </html>
