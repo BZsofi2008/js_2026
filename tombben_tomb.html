@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button type="button" onclick="magassag()">Magasság</button>                   <br><br>
+    <button type="button" onclick="suly()">Súly</button>                           <br><br>
+    <button type="button" onclick="nev()">Név</button>                             <br><br>
+
+    <table id="tabla">
+    </table>
+
+    <script>
+        const adatok = [[163, 48, "Nev1"], [205, 80, "Nev2"], 
+                        [173, 60, "Nev3"], [170, 65, "nev4"], 
+                        [152, 40, "nev5"], [169, 70, "nev6"], 
+                        [193, 82, "nev7"], [161, 60, "nev8"], 
+                        [181, 73, "nev9"], [167, 62, "nev10"]];
+
+        console.log(adatok);
+
+
+        function magassag()
+        {
+            // console.log("fnsdngj")
+            const magassagTabla = []
+            for(let i=0;i<adatok.length;i++)
+            {
+                // nev, magassag - 2, 0
+                magassagTabla.push(adatok[i][2], adatok[i][0]);
+            }
+        console.log(magassagTabla);
+        }
+
+
+        function suly()
+        {
+            const sulyTabla = [];
+            for(let i=0;i<adatok.length;i++)
+            {
+                sulyTabla.push(adatok[i][2], adatok[i][1])
+            }
+        console.log(sulyTabla);
+        }
+
+
+        function nev()
+        {
+            const nevTabla = [];
+            for(let i=0;i<adatok.length;i++)
+            {
+                nevTabla.push(adatok[i][2], adatok[i][0], adatok[i][1])
+            }
+        console.log(nevTabla);
+        }
+
+
+        function kiIr(adatok)
+        {
+            
+        }
+
+    </script>
+</body>
+</html>
+
+<!-- 
+    tomb, aminek az elemei szinten tombok.
+
+    Emberek adatainak tarolasara szolgal.   ✅
+        - elso adat magassag
+        - masodik adat suly
+        - harmadik nev
+    legalabb 10 embi                        ✅
+
+    utana 3 gomb - magasság                 ✅
+                 - súly                     ✅
+                 - név                      ✅
+
+    mindegyikhez fuggveny
+
+    utana a fuggvennyel ki iratni az eppen aktualis adatokat tablazatba
+--> 
