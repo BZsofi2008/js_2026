@@ -10,9 +10,6 @@
     <button type="button" onclick="suly()">Súly</button>                           <br><br>
     <button type="button" onclick="nev()">Név</button>                             <br><br>
 
-    <table id="tabla">
-    </table>
-
     <script>
         const adatok = [[163, 48, "Nev1"], [205, 80, "Nev2"], 
                         [173, 60, "Nev3"], [170, 65, "nev4"], 
@@ -58,11 +55,25 @@
         }
 
 
-        function kiIr(adatok)
+        function tablaKeszit(tablaAdatok)
         {
-            
+            let vissza = "<table>";
+                vissza += "<tr>"
+                for(let i=0;i<tablaAdatok.length;i++)
+                {
+                    vissza += "<tr>";
+                    for(let k=0;k<tablaAdatok[i];k++)
+                    {
+                        vissza += "<td>"
+                        vissza += tablaAdatok[i][k];
+                        vissza += "</td>"
+                    }
+                    vissza += "</tr>";
+                }
+            vissza += "</table>";
+            return vissza;
         }
-
+        
     </script>
 </body>
 </html>
@@ -80,7 +91,7 @@
                  - súly                     ✅
                  - név                      ✅
 
-    mindegyikhez fuggveny
+    mindegyikhez fuggveny                   ✅
 
     utana a fuggvennyel ki iratni az eppen aktualis adatokat tablazatba
 --> 
