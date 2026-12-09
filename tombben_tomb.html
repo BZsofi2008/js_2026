@@ -8,14 +8,14 @@
 </head>
 <body>
     <div id="sokGomb">
-        <button type="button" class="btn btn-primary" onclick="szinek()">Primary</button>
-        <button type="button" class="btn btn-secondary" onclick="szinek()">Secondary</button>
-        <button type="button" class="btn btn-success" onclick="szinek()">Success</button>
-        <button type="button" class="btn btn-danger" onclick="szinek()">Danger</button>
-        <button type="button" class="btn btn-warning" onclick="szinek()">Warning</button>
-        <button type="button" class="btn btn-info" onclick="szinek()">Info</button>
-        <button type="button" class="btn btn-light" onclick="szinek()">Light</button>
-        <button type="button" class="btn btn-dark" onclick="szinek()">Dark</button>
+        <button type="button" class="btn btn-primary" onclick="szinek('primary')">Primary</button>
+        <button type="button" class="btn btn-secondary" onclick="szinek('secondary')">Secondary</button>
+        <button type="button" class="btn btn-success" onclick="szinek('success')">Success</button>
+        <button type="button" class="btn btn-danger" onclick="szinek('danger')">Danger</button>
+        <button type="button" class="btn btn-warning" onclick="szinek('warning')">Warning</button>
+        <button type="button" class="btn btn-info" onclick="szinek('info')">Info</button>
+        <button type="button" class="btn btn-light" onclick="szinek('light')">Light</button>
+        <button type="button" class="btn btn-dark" onclick="szinek('dark')">Dark</button>
     </div>
 
     <button type="button" onclick="magassag()" class="btn btn-outline-info btn-lg px-5">Magasság</button>                   
@@ -30,11 +30,6 @@
     <div id="tablaMinden"></div> -->
 
     <script>
-        function szinek()
-        {
-            console.log("szia mukodik szia")
-        }
-
         const adatok = [[163, 48, "Nev1"], [205, 80, "Nev2"], 
                         [173, 60, "Nev3"], [170, 65, "nev4"], 
                         [152, 40, "nev5"], [169, 70, "nev6"], 
@@ -92,7 +87,7 @@
 
         function tablaKeszit(tablaAdatok)
         {
-            let vissza = '<table class="table table-primary table-striped">';
+            let vissza = '<table class="table table-striped" id="tablaSzines">';
                 for(let i=0;i<tablaAdatok.length;i++)
                 {
                     vissza += "<tr>";
@@ -109,6 +104,44 @@
         }
         // console.log()
         // document.getElementById("tabla").innerHTML = tablaKeszit(magassag, sulyTabla, nevTabla);
+
+
+        function szinek(szin)
+        {
+            console.log(szin)
+
+            let elemPrimary = document.getElementById("tablaSzines");
+            elemPrimary.classList.add("table-" + 'primary');
+            console.log(elemPrimary);
+
+            let elemSecondary = document.getElementById("tablaSzines")
+            elemSecondary.classList.add("table-" + 'secondary');
+            console.log(elemSecondary)
+
+            let elemSuccess = document.getElementById("tablaSzines")
+            elemSuccess.classList.add("table-" + 'success');
+            console.log(elemSuccess)
+
+            let elemDanger = document.getElementById("tablaSzines")
+            elemDanger.classList.add("table-" + 'danger');
+            console.log(elemDanger)
+
+            let elemWarning = document.getElementById("tablaSzines")
+            elemWarning.classList.add("table-" + 'warning');
+            console.log(elemWarning)
+
+            let elemInfo = document.getElementById("tablaSzines")
+            elemInfo.classList.add("table-" + 'info');
+            console.log(elemInfo)
+
+            let elemLight = document.getElementById("tablaSzines")
+            elemLight.classList.add("table-" + 'light');
+            console.log(elemLight)
+
+            let elemDark = document.getElementById("tablaSzines")
+            elemDark.classList.add("table-" + 'dark');
+            console.log(elemDark)
+        }
     </script>
 </body>
 </html>
