@@ -3,18 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <title>Document</title>
-
-    <style>
-        table, tr, td{
-            border: solid black 1px;
-        }
-    </style>
 </head>
 <body>
-    <button type="button" onclick="magassag()">Magasság</button>                   <br><br>
-    <button type="button" onclick="suly()">Súly</button>                           <br><br>
-    <button type="button" onclick="nev()">Név</button>                             <br><br>
+    <div id="sokGomb">
+        <button type="button" class="btn btn-primary" onclick="szinek()">Primary</button>
+        <button type="button" class="btn btn-secondary" onclick="szinek()">Secondary</button>
+        <button type="button" class="btn btn-success" onclick="szinek()">Success</button>
+        <button type="button" class="btn btn-danger" onclick="szinek()">Danger</button>
+        <button type="button" class="btn btn-warning" onclick="szinek()">Warning</button>
+        <button type="button" class="btn btn-info" onclick="szinek()">Info</button>
+        <button type="button" class="btn btn-light" onclick="szinek()">Light</button>
+        <button type="button" class="btn btn-dark" onclick="szinek()">Dark</button>
+    </div>
+
+    <button type="button" onclick="magassag()" class="btn btn-outline-info btn-lg px-5">Magasság</button>                   
+    <button type="button" onclick="suly()" class="btn btn-outline-info btn-lg py-5">Súly</button>                           
+    <button type="button" onclick="nev()" class="btn btn-outline-info btn-lg pm-5">Név</button>       
+    
 
     <div id="MindenAdatTablazat"></div>
     
@@ -23,6 +30,11 @@
     <div id="tablaMinden"></div> -->
 
     <script>
+        function szinek()
+        {
+            console.log("szia mukodik szia")
+        }
+
         const adatok = [[163, 48, "Nev1"], [205, 80, "Nev2"], 
                         [173, 60, "Nev3"], [170, 65, "nev4"], 
                         [152, 40, "nev5"], [169, 70, "nev6"], 
@@ -80,7 +92,7 @@
 
         function tablaKeszit(tablaAdatok)
         {
-            let vissza = "<table>";
+            let vissza = '<table class="table table-primary table-striped">';
                 for(let i=0;i<tablaAdatok.length;i++)
                 {
                     vissza += "<tr>";
