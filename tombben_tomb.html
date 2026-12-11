@@ -105,52 +105,16 @@
         // console.log()
         // document.getElementById("tabla").innerHTML = tablaKeszit(magassag, sulyTabla, nevTabla);
 
-        let elozoSzin = " ";
+        let elozoSzin = "";
 
         function szinek(szin)
         {
             console.log(szin)
 
-            let elemPrimary = document.getElementById("tablaSzines");
-            elemPrimary.classList.remove("table-" + elozoSzin);            
-            elemPrimary.classList.add("table-" + szin);
+            let elem = document.getElementById("tablaSzines");
+            elem.classList.remove("table-"+elozoSzin);            
+            elem.classList.add("table-"+szin);
             elozoSzin = szin;
-            console.log(elemPrimary);
-
-            let elemSecondary = document.getElementById("tablaSzines");
-            elemSecondary.classList.remove("table-" + elozoSzin); 
-            elemSecondary.classList.add("table-" + szin);
-            console.log(elemSecondary);
-
-            let elemSuccess = document.getElementById("tablaSzines");
-            elemSuccess.classList.remove("table-" + elozoSzin); 
-            elemSuccess.classList.add("table-" + szin);
-            console.log(elemSuccess);
-
-            let elemDanger = document.getElementById("tablaSzines");
-            elemDanger.classList.remove("table-" + elozoSzin); 
-            elemDanger.classList.add("table-" + szin);
-            console.log(elemDanger);
-
-            let elemWarning = document.getElementById("tablaSzines");
-            elemWarning.classList.remove("table-" + elozoSzin); 
-            elemWarning.classList.add("table-" + szin);
-            console.log(elemWarning);
-
-            let elemInfo = document.getElementById("tablaSzines");
-            elemInfo.classList.remove("table-" + elozoSzin); 
-            elemInfo.classList.add("table-" + szin);
-            console.log(elemInfo);
-
-            let elemLight = document.getElementById("tablaSzines");
-            elemLight.classList.remove("table-" + elozoSzin); 
-            elemLight.classList.add("table-" + szin);
-            console.log(elemLight);
-
-            let elemDark = document.getElementById("tablaSzines");
-            elemDark.classList.remove("table-" + elozoSzin); 
-            elemDark.classList.add("table-" + szin);
-            console.log(elemDark);
         }
     </script>
 </body>
